@@ -131,6 +131,7 @@ class Window(Adw.ApplicationWindow):
         self.preview_user = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         avatar = Adw.Avatar(size=56, text=(self.users[0] if self.users else "user"),
                             show_initials=True)
+        avatar.add_css_class("preview-avatar")
         self.preview_user.append(avatar)
         name = Gtk.Label(label=self.users[0] if self.users else "user")
         name.add_css_class("preview-text")
@@ -186,10 +187,12 @@ class Window(Adw.ApplicationWindow):
                 Gdk.Display.get_default(), self.accent_css,
                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
         color = ACCENT_HEX.get(accent, "#9141ac")
-        self.accent_css.load_from_string(
-            ".preview-entry { box-shadow: inset 0 0 0 2px %s; }" % color
-        ) if hasattr(self.accent_css, "load_from_string") else self.accent_css.load_from_data(
-            (".preview-entry { box-shadow: inset 0 0 0 2px %s; }" % color).encode(), -1)
+        css = (".preview-entry { box-shadow: inset 0 0 0 2px %s; }\n"
+               ".preview-avatar > avatar { background: %s; color: #ffffff; }" % (color, color))
+        if hasattr(self.accent_css, "load_from_string"):
+            self.accent_css.load_from_string(css)
+        else:
+            self.accent_css.load_from_data(css.encode(), -1)
 
     # ------------------------------------------------------------ groups
     def look_group(self):
