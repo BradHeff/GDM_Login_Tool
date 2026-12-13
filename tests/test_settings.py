@@ -122,3 +122,12 @@ def test_helper_keeps_cleared_logo_on_later_apply(paths):
     apply({"values": {"accent-color": "teal"}, "logo": {"action": "keep"}})
     v = settings.read_current()
     assert v["logo"] == "" and v["accent-color"] == "teal"
+
+
+def test_full_name_falls_back_to_login(monkeypatch):
+    class Pw:
+        pw_gecos = "Fix Round Tester,,,"
+    monkeypatch.setattr(settings.pwd, "getpwnam", lambda n: Pw)
+    assert settings.full_name("fixer") == "Fix Round Tester"
+    Pw.pw_gecos = ""
+    assert settings.full_name("fixer") == "fixer"

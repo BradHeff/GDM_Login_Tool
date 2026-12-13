@@ -129,11 +129,14 @@ class Window(Adw.ApplicationWindow):
         self.preview_banner.add_css_class("preview-banner")
         middle.append(self.preview_banner)
         self.preview_user = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        avatar = Adw.Avatar(size=56, text=(self.users[0] if self.users else "user"),
+        login = os.environ.get("USER", "")
+        login = login if login in self.users else (self.users[0] if self.users else "")
+        shown = settings.full_name(login) if login else "user"
+        avatar = Adw.Avatar(size=56, text=shown,
                             show_initials=True)
         avatar.add_css_class("preview-avatar")
         self.preview_user.append(avatar)
-        name = Gtk.Label(label=self.users[0] if self.users else "user")
+        name = Gtk.Label(label=shown)
         name.add_css_class("preview-text")
         self.preview_user.append(name)
         middle.append(self.preview_user)

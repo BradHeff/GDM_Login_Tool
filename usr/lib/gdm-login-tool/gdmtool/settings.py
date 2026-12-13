@@ -201,6 +201,14 @@ def login_users():
     return sorted(out)
 
 
+def full_name(login):
+    """The name GDM shows for an account: GECOS full name, else the login name."""
+    try:
+        return pwd.getpwnam(login).pw_gecos.split(",")[0].strip() or login
+    except KeyError:
+        return login
+
+
 def icon_themes():
     return _themes(cursors=False)
 
