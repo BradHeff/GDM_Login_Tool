@@ -144,7 +144,7 @@ def main():
             values["logo"] = ""
         else:
             current = settings.read_own_logo()
-            if current:
+            if current is not None:  # "" keeps an explicit "no logo"
                 values["logo"] = settings.validate("logo", current)
     except settings.Invalid as e:
         fail(str(e))

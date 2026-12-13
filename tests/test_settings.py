@@ -96,3 +96,29 @@ def test_helper_refuses_symlinked_logo_and_bad_values(paths):
         else:
             assert r.returncode == 2, r.stdout
     assert not os.path.exists(env["GDM_TOOL_LOGO_DIR"])
+
+
+def test_read_own_logo_tells_absent_from_cleared(paths):
+    tmp, _ = paths
+    assert settings.read_own_logo() is None
+    (tmp / "gdm.d" / settings.KEYFILE).write_text(settings.render_keyfile({"logo": ""}))
+    assert settings.read_own_logo() == ""
+
+
+@pytest.mark.skipif(os.geteuid() != 0, reason="the helper test needs root")
+def test_helper_keeps_cleared_logo_on_later_apply(paths):
+    tmp, env = paths
+
+    def apply(body):
+        req = tmp / "request.json"
+        req.write_text(json.dumps(body))
+        r = subprocess.run([sys.executable, os.path.join(LIB, "apply-settings"), str(req)],
+                           env=dict(os.environ, GDM_TOOL_TESTING="1", **env),
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+
+    apply({"values": {}, "logo": {"action": "clear"}})
+    assert settings.read_current()["logo"] == ""
+    apply({"values": {"accent-color": "teal"}, "logo": {"action": "keep"}})
+    v = settings.read_current()
+    assert v["logo"] == "" and v["accent-color"] == "teal"

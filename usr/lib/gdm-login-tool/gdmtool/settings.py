@@ -155,14 +155,18 @@ def read_current(include_own=True):
 
 
 def read_own_logo():
-    """The logo set in this tool's own keyfile, or "" (the shipped one is left alone)."""
+    """The logo set in this tool's own keyfile.
+
+    None when the keyfile does not set one (the shipped logo applies), and
+    "" when the user explicitly removed the logo.
+    """
     p = _parser()
     try:
         p.read(os.path.join(DB_DIR, KEYFILE), encoding="utf-8")
     except (configparser.Error, OSError, UnicodeDecodeError):
-        return ""
+        return None
     group, key, _, _ = KEYS["logo"]
-    return parse_gvariant("logo", p.get(group, key)) if p.has_option(group, key) else ""
+    return parse_gvariant("logo", p.get(group, key)) if p.has_option(group, key) else None
 
 
 def render_keyfile(values):
