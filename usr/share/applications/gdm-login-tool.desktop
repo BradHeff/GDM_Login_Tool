@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Login Screen
+GenericName=GDM Login Tool
+Comment=Change how the GNOME login screen looks and behaves
+Exec=gdm-login-tool
+Icon=gdm-login-tool
+Terminal=false
+Type=Application
+Categories=GTK;GNOME;Settings;
+Keywords=gdm;login;greeter;logo;banner;autologin;
+StartupNotify=true
+StartupWMClass=com.hefftorlinux.LoginScreen
