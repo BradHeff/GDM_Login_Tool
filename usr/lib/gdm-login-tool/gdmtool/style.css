@@ -1,0 +1,38 @@
+/* HefftorLinux accent, from the bull logo */
+@define-color accent_bg_color #b03bd4;
+@define-color accent_color #c45be3;
+@define-color accent_fg_color #ffffff;
+
+.gdm-preview {
+  border-radius: 14px;
+  box-shadow: 0 4px 18px alpha(black, 0.30);
+}
+.gdm-preview.preview-dark { background-color: #222226; color: #ffffff; }
+.gdm-preview.preview-light { background-color: #f2f2f2; color: #2e2e2e; }
+.preview-clock { font-weight: 700; font-size: 0.95em; }
+.preview-icon { -gtk-icon-size: 14px; opacity: 0.85; }
+.preview-banner {
+  padding: 6px 12px; border-radius: 8px;
+  background-color: alpha(currentColor, 0.10);
+  font-size: 0.9em;
+}
+.preview-text { font-weight: 700; }
+.preview-entry {
+  padding: 6px 60px; border-radius: 8px;
+  background-color: alpha(currentColor, 0.08);
+  opacity: 0.8;
+}
+.accent-swatch {
+  min-width: 22px; min-height: 22px; padding: 0;
+  border-radius: 999px;
+}
+.accent-swatch:checked { box-shadow: 0 0 0 2px @window_bg_color, 0 0 0 4px currentColor; }
+.accent-blue { background: #3584e4; }
+.accent-teal { background: #2190a4; }
+.accent-green { background: #3a944a; }
+.accent-yellow { background: #c88800; }
+.accent-orange { background: #ed5b00; }
+.accent-red { background: #e62d42; }
+.accent-pink { background: #d56199; }
+.accent-purple { background: #9141ac; }
+.accent-slate { background: #6f8396; }
